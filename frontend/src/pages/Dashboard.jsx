@@ -64,9 +64,10 @@ function Dashboard() {
       setLoadingExpenses(true);
 
       const response = await fetch(
-        "http://localhost:5001/api/expenses",
+        import.meta.env.VITE_API_URL + "/api/expenses",
         {
           method: "GET",
+
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -139,7 +140,7 @@ function Dashboard() {
       setAddingExpense(true);
 
       const response = await fetch(
-        "http://localhost:5001/api/expenses",
+        import.meta.env.VITE_API_URL + "/api/expenses",
         {
           method: "POST",
 
@@ -262,7 +263,7 @@ function Dashboard() {
       setUpdatingExpense(true);
 
       const response = await fetch(
-        `http://localhost:5001/api/expenses/${editingExpenseId}`,
+        `${import.meta.env.VITE_API_URL}/api/expenses/${editingExpenseId}`,
         {
           method: "PUT",
 
@@ -337,7 +338,7 @@ function Dashboard() {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:5001/api/expenses/${expenseId}`,
+        `${import.meta.env.VITE_API_URL}/api/expenses/${expenseId}`,
         {
           method: "DELETE",
 
@@ -473,6 +474,7 @@ function Dashboard() {
 
       </aside>
 
+
       {/* MAIN */}
 
       <main className="dashboard-main">
@@ -492,6 +494,7 @@ function Dashboard() {
             </p>
 
           </div>
+
 
           {/* PROFILE */}
 
@@ -527,6 +530,7 @@ function Dashboard() {
 
             </button>
 
+
             {profileOpen && (
 
               <div className="profile-dropdown">
@@ -553,7 +557,9 @@ function Dashboard() {
 
                 </div>
 
+
                 <div className="dropdown-divider"></div>
+
 
                 <button
                   type="button"
@@ -565,11 +571,13 @@ function Dashboard() {
                 </button>
 
               </div>
+
             )}
 
           </div>
 
         </header>
+
 
         {/* STATISTICS */}
 
@@ -589,7 +597,9 @@ function Dashboard() {
                 ₹{totalExpenses.toFixed(2)}
               </h2>
 
-              <span>All time</span>
+              <span>
+                All time
+              </span>
 
             </div>
 
@@ -598,6 +608,7 @@ function Dashboard() {
             </div>
 
           </div>
+
 
           <div className="stat-card">
 
@@ -613,7 +624,9 @@ function Dashboard() {
                 ₹{thisMonthTotal.toFixed(2)}
               </h2>
 
-              <span>Current month</span>
+              <span>
+                Current month
+              </span>
 
             </div>
 
@@ -622,6 +635,7 @@ function Dashboard() {
             </div>
 
           </div>
+
 
           <div className="stat-card">
 
@@ -637,7 +651,9 @@ function Dashboard() {
                 {transactionCount}
               </h2>
 
-              <span>All time</span>
+              <span>
+                All time
+              </span>
 
             </div>
 
@@ -646,6 +662,7 @@ function Dashboard() {
             </div>
 
           </div>
+
 
           <div className="stat-card">
 
@@ -661,7 +678,9 @@ function Dashboard() {
                 ₹{averageExpense.toFixed(2)}
               </h2>
 
-              <span>Per transaction</span>
+              <span>
+                Per transaction
+              </span>
 
             </div>
 
@@ -672,6 +691,7 @@ function Dashboard() {
           </div>
 
         </section>
+
 
         {/* ADD / EDIT EXPENSE */}
 
@@ -701,6 +721,7 @@ function Dashboard() {
 
           </div>
 
+
           <form
             className="expense-form"
             onSubmit={
@@ -714,7 +735,9 @@ function Dashboard() {
 
             <div>
 
-              <label>Title</label>
+              <label>
+                Title
+              </label>
 
               <input
                 type="text"
@@ -726,11 +749,14 @@ function Dashboard() {
 
             </div>
 
+
             {/* AMOUNT */}
 
             <div>
 
-              <label>Amount</label>
+              <label>
+                Amount
+              </label>
 
               <input
                 type="number"
@@ -744,11 +770,14 @@ function Dashboard() {
 
             </div>
 
+
             {/* CATEGORY */}
 
             <div>
 
-              <label>Category</label>
+              <label>
+                Category
+              </label>
 
               <select
                 name="category"
@@ -784,11 +813,14 @@ function Dashboard() {
 
             </div>
 
+
             {/* DESCRIPTION */}
 
             <div>
 
-              <label>Description</label>
+              <label>
+                Description
+              </label>
 
               <input
                 type="text"
@@ -799,6 +831,7 @@ function Dashboard() {
               />
 
             </div>
+
 
             {/* BUTTONS */}
 
@@ -841,6 +874,7 @@ function Dashboard() {
 
           </form>
 
+
           {error && (
             <div
               className="auth-error"
@@ -853,6 +887,7 @@ function Dashboard() {
             </div>
           )}
 
+
           {message && (
             <div className="dashboard-success">
               {message}
@@ -860,6 +895,7 @@ function Dashboard() {
           )}
 
         </section>
+
 
         {/* RECENT EXPENSES */}
 
@@ -883,6 +919,7 @@ function Dashboard() {
 
             </div>
 
+
             <button
               type="button"
               className="view-all"
@@ -891,6 +928,7 @@ function Dashboard() {
             </button>
 
           </div>
+
 
           {loadingExpenses ? (
 
@@ -939,6 +977,7 @@ function Dashboard() {
 
                 </thead>
 
+
                 <tbody>
 
                   {expenses
@@ -955,13 +994,16 @@ function Dashboard() {
 
                         </td>
 
+
                         <td>
                           {expense.title}
                         </td>
 
+
                         <td>
                           {expense.description || "-"}
                         </td>
+
 
                         <td className="expense-amount">
                           ₹
@@ -969,6 +1011,7 @@ function Dashboard() {
                             expense.amount
                           ).toFixed(2)}
                         </td>
+
 
                         <td>
                           {new Date(
@@ -982,6 +1025,7 @@ function Dashboard() {
                             }
                           )}
                         </td>
+
 
                         <td>
 
@@ -998,6 +1042,7 @@ function Dashboard() {
                             >
                               Edit
                             </button>
+
 
                             <button
                               type="button"
