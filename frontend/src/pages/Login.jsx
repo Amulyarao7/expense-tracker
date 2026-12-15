@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -12,14 +13,12 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
-
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -29,14 +28,12 @@ function Login() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/auth/login",
+        `${import.meta.env.VITE_API_URL}/api/auth/login`,
         {
           method: "POST",
-
           headers: {
             "Content-Type": "application/json",
           },
-
           body: JSON.stringify(formData),
         }
       );
@@ -44,53 +41,34 @@ function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.error || "Login failed"
-        );
+        throw new Error(data.error || "Login failed");
       }
-
-
-      /* CLEAR OLD LOGIN */
 
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 
-
-      /* SAVE NEW LOGIN */
-
-      localStorage.setItem(
-        "token",
-        data.token
-      );
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(data.user)
-      );
-
-
-      /* GO TO DASHBOARD */
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
 
       navigate("/dashboard");
 
     } catch (err) {
       console.error("Login error:", err);
-
-      setError(err.message);
-
+      setError(
+        err.message === "Failed to fetch"
+          ? "Unable to connect to the server. Please try again later."
+          : err.message
+      );
     } finally {
       setLoading(false);
     }
   };
 
-
   return (
     <div className="auth-page">
 
-      {/* LEFT */}
-
+      {/* LEFT SIDE */}
       <div className="auth-brand">
-
         <div className="auth-brand-content">
 
           <div className="auth-logo">
@@ -109,57 +87,31 @@ function Login() {
           </p>
 
           <div className="auth-features">
-
-            <div>
-              ✓ Simple expense tracking
-            </div>
-
-            <div>
-              ✓ Smart spending insights
-            </div>
-
-            <div>
-              ✓ Secure and private
-            </div>
-
+            <div>✓ Simple expense tracking</div>
+            <div>✓ Smart spending insights</div>
+            <div>✓ Secure and private</div>
           </div>
 
         </div>
-
       </div>
 
-
-      {/* RIGHT */}
-
+      {/* RIGHT SIDE */}
       <div className="auth-form-section">
-
         <div className="auth-form-container">
 
           <div className="mobile-logo">
             💰 Expense<span>Flow</span>
           </div>
 
-
           <div className="auth-heading">
-
-            <h2>
-              Welcome back
-            </h2>
-
-            <p>
-              Sign in to continue managing your expenses.
-            </p>
-
+            <h2>Welcome back</h2>
+            <p>Sign in to continue managing your expenses.</p>
           </div>
-
 
           <form onSubmit={handleLogin}>
 
             <div className="auth-input-group">
-
-              <label>
-                Email address
-              </label>
+              <label>Email address</label>
 
               <input
                 type="email"
@@ -169,22 +121,12 @@ function Login() {
                 onChange={handleChange}
                 required
               />
-
             </div>
 
-
             <div className="auth-input-group">
-
               <div className="password-label">
-
-                <label>
-                  Password
-                </label>
-
-                <span>
-                  Forgot password?
-                </span>
-
+                <label>Password</label>
+                <span>Forgot password?</span>
               </div>
 
               <input
@@ -195,9 +137,7 @@ function Login() {
                 onChange={handleChange}
                 required
               />
-
             </div>
-
 
             {error && (
               <div className="auth-error">
@@ -205,26 +145,19 @@ function Login() {
               </div>
             )}
 
-
             <button
               type="submit"
               className="auth-submit"
               disabled={loading}
             >
-              {loading
-                ? "Signing in..."
-                : "Sign In"}
+              {loading ? "Signing in..." : "Sign In"}
             </button>
 
           </form>
 
-
           <div className="auth-divider">
-            <span>
-              New to ExpenseFlow?
-            </span>
+            <span>New to ExpenseFlow?</span>
           </div>
-
 
           <Link
             to="/register"
@@ -233,13 +166,11 @@ function Login() {
             Create an account
           </Link>
 
-
           <p className="auth-footer">
             Your financial data is protected and secure.
           </p>
 
         </div>
-
       </div>
 
     </div>
