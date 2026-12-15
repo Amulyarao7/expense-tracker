@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -21,7 +22,6 @@ function Register() {
     });
   };
 
-
   const handleRegister = async (e) => {
     e.preventDefault();
 
@@ -31,14 +31,12 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:5001/api/auth/register",
+        `${import.meta.env.VITE_API_URL}/api/auth/register`,
         {
           method: "POST",
-
           headers: {
             "Content-Type": "application/json",
           },
-
           body: JSON.stringify(formData),
         }
       );
@@ -51,48 +49,35 @@ function Register() {
         );
       }
 
-      /*
-      ========================================
-      REGISTRATION SUCCESS
-      ========================================
-      */
-
       setSuccess(
         "Account created successfully! Redirecting to login..."
       );
 
-      /*
-      Clear old login data
-      */
-
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-
-
-      /*
-      Redirect to login
-      */
 
       setTimeout(() => {
         navigate("/login");
       }, 1500);
 
     } catch (err) {
-      setError(err.message);
+      console.error("Registration error:", err);
 
+      setError(
+        err.message === "Failed to fetch"
+          ? "Unable to connect to the server. Please try again later."
+          : err.message
+      );
     } finally {
       setLoading(false);
     }
   };
 
-
   return (
     <div className="auth-page">
 
       {/* LEFT SIDE */}
-
       <div className="auth-brand">
-
         <div className="auth-brand-content">
 
           <div className="auth-logo">
@@ -111,59 +96,32 @@ function Register() {
           </p>
 
           <div className="auth-features">
-
-            <div>
-              ✓ Track every expense
-            </div>
-
-            <div>
-              ✓ Understand your spending
-            </div>
-
-            <div>
-              ✓ Keep your data secure
-            </div>
-
+            <div>✓ Track every expense</div>
+            <div>✓ Understand your spending</div>
+            <div>✓ Keep your data secure</div>
           </div>
 
         </div>
-
       </div>
 
-
       {/* RIGHT SIDE */}
-
       <div className="auth-form-section">
-
         <div className="auth-form-container">
 
           <div className="mobile-logo">
             💰 Expense<span>Flow</span>
           </div>
 
-
           <div className="auth-heading">
-
-            <h2>
-              Create an account
-            </h2>
-
-            <p>
-              Start tracking your expenses today.
-            </p>
-
+            <h2>Create an account</h2>
+            <p>Start tracking your expenses today.</p>
           </div>
-
 
           <form onSubmit={handleRegister}>
 
             {/* NAME */}
-
             <div className="auth-input-group">
-
-              <label>
-                Full name
-              </label>
+              <label>Full name</label>
 
               <input
                 type="text"
@@ -173,17 +131,11 @@ function Register() {
                 onChange={handleChange}
                 required
               />
-
             </div>
 
-
             {/* EMAIL */}
-
             <div className="auth-input-group">
-
-              <label>
-                Email address
-              </label>
+              <label>Email address</label>
 
               <input
                 type="email"
@@ -193,17 +145,11 @@ function Register() {
                 onChange={handleChange}
                 required
               />
-
             </div>
 
-
             {/* PASSWORD */}
-
             <div className="auth-input-group">
-
-              <label>
-                Password
-              </label>
+              <label>Password</label>
 
               <input
                 type="password"
@@ -214,30 +160,23 @@ function Register() {
                 required
                 minLength={6}
               />
-
             </div>
 
-
             {/* ERROR */}
-
             {error && (
               <div className="auth-error">
                 {error}
               </div>
             )}
 
-
             {/* SUCCESS */}
-
             {success && (
               <div className="auth-success">
                 {success}
               </div>
             )}
 
-
-            {/* REGISTER */}
-
+            {/* REGISTER BUTTON */}
             <button
               type="submit"
               className="auth-submit"
@@ -250,13 +189,9 @@ function Register() {
 
           </form>
 
-
           <div className="auth-divider">
-            <span>
-              Already have an account?
-            </span>
+            <span>Already have an account?</span>
           </div>
-
 
           <Link
             to="/login"
@@ -265,13 +200,11 @@ function Register() {
             Sign in
           </Link>
 
-
           <p className="auth-footer">
             Your financial data is protected and secure.
           </p>
 
         </div>
-
       </div>
 
     </div>
